@@ -25,33 +25,157 @@ try {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Blog Cá Nhân</title>
+    <title>Blog Cá Nhân - Tiến's Blog</title>
+    <style>
+      /* Reset & Base styles */
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        background-color: #f8fafc;
+        color: #1e293b;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Header */
+      header {
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      }
+      .header-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 16px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #2563eb;
+        text-decoration: none;
+      }
+
+      /* Main Content */
+      main {
+        max-width: 800px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 40px 20px;
+        flex: 1;
+      }
+      .hero {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .hero h1 {
+        font-size: 2.25rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 8px;
+      }
+      .hero p {
+        color: #64748b;
+        font-size: 1.125rem;
+      }
+
+      /* Post List & Cards */
+      .posts-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .post-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        transition: all 0.2s ease;
+      }
+      .post-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        border-color: #cbd5e1;
+      }
+      .post-date {
+        display: inline-block;
+        background: #eff6ff;
+        color: #2563eb;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+      }
+      .post-title {
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .post-title a {
+        color: #0f172a;
+        text-decoration: none;
+        transition: color 0.15s ease;
+      }
+      .post-title a:hover {
+        color: #2563eb;
+      }
+      .post-summary {
+        color: #475569;
+        font-size: 0.95rem;
+        margin-bottom: 16px;
+      }
+      .read-more {
+        display: flex;
+        justify-content: flex-end;
+        border-top: 1px solid #f1f5f9;
+        padding-top: 12px;
+      }
+      .read-more a {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #2563eb;
+        text-decoration: none;
+      }
+      .read-more a:hover {
+        text-decoration: underline;
+      }
+
+      /* Footer */
+      footer {
+        background: #ffffff;
+        border-top: 1px solid #e2e8f0;
+        text-align: center;
+        padding: 24px;
+        color: #94a3b8;
+        font-size: 0.875rem;
+      }
+    </style>
   </head>
-  <body class="bg-slate-50 text-slate-800 min-h-screen font-sans antialiased">
-    <!-- Header / Thanh điều hướng -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
-      <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
-        <a href="/" class="text-xl font-bold text-blue-600 hover:text-blue-700 transition">
-          ✨ Tiến's Blog
-        </a>
-        <nav class="space-x-4 text-sm font-medium text-slate-600">
-          <a href="/" class="hover:text-blue-600 transition">Trang chủ</a>
-        </nav>
+  <body>
+    <header>
+      <div class="header-container">
+        <a href="/" class="logo">✨ Tiến's Blog</a>
       </div>
     </header>
 
-    <!-- Thân trang -->
-    <main class="max-w-4xl mx-auto px-4 py-10">
-      <div class="text-center mb-12">
-        <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-          Góc Chia Sẻ & Viết Lách 🚀
-        </h1>
-        <p class="text-slate-500 text-lg">Nơi lưu giữ kiến thức, trải nghiệm và những điều thú vị.</p>
+    <main>
+      <div class="hero">
+        <h1>Góc Chia Sẻ & Viết Lách 🚀</h1>
+        <p>Nơi lưu giữ kiến thức, trải nghiệm và những điều thú vị.</p>
       </div>
 
-      <div class="grid gap-6">
+      <div class="posts-grid">
         {posts.length === 0 ? (
-          <p class="text-center text-slate-500 py-10">Chưa có bài viết nào trong Notion Database.</p>
+          <p style="text-align: center; color: #64748b;">Chưa có bài viết nào trong Notion Database.</p>
         ) : (
           posts.map((post: any) => {
             const titleObj = post.properties.Title || post.properties.Name;
@@ -70,23 +194,14 @@ try {
             const slug = post.properties.Slug?.rich_text?.[0]?.plain_text || '';
 
             return (
-              <article class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-                <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 mb-2">
-                  <span class="bg-blue-50 px-2.5 py-1 rounded-md">🗓️ {date}</span>
-                </div>
-                
-                <h2 class="text-xl font-bold text-slate-900 hover:text-blue-600 transition-colors mb-2">
+              <article class="post-card">
+                <span class="post-date">🗓️ {date}</span>
+                <h2 class="post-title">
                   <a href={`/${slug}`}>{title}</a>
                 </h2>
-                
-                <p class="text-slate-600 text-sm leading-relaxed line-clamp-2">
-                  {summary}
-                </p>
-
-                <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end">
-                  <a href={`/${slug}`} class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1">
-                    Đọc tiếp <span>→</span>
-                  </a>
+                <p class="post-summary">{summary}</p>
+                <div class="read-more">
+                  <a href={`/${slug}`}>Đọc tiếp →</a>
                 </div>
               </article>
             );
@@ -95,8 +210,7 @@ try {
       </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-200 bg-white py-6 mt-16 text-center text-slate-400 text-xs">
+    <footer>
       © {new Date().getFullYear()} Tiến's Blog. Powered by Astro & Notion CMS.
     </footer>
   </body>

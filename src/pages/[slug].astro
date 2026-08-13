@@ -1,0 +1,88 @@
+---
+export async function getStaticPaths() {
+  const NOTION_KEY = import.meta.env.NOTION_KEY;
+  const DATABASE_ID = import.meta.env.NOTION_DATABASE_ID;
+
+  // Lấy tất cả bài viết từ Notion để tạo đường dẫn động
+  const res = await fetch(`https://api.notion.com/v1/databases/${DATABASE_ID}/query`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${NOTION_KEY}`,
+      'Notion-Version': '2022-06-28',
+      'Content-Type': 'application/json',
+    }
+  });
+
+  const data = await res.json();
+  const posts = data.results || [];
+
+  return posts.map((post: any) => {
+    const slug = post.properties.Slug?.rich_text[0]?.plain_text;
+    return {
+      params: { slug: slug || 'bai-viet' },
+      props: { page: post },
+    };
+  });
+}
+
+const { page } = Astro.props;
+const NOTION_KEY = import.meta.env.NOTION_KEY;
+
+// Lấy tiêu đề và ngày đăng
+const titleObj = page.properties.Title || page.properties.Name;
+const title = titleObj?.title[0]?.plain_text || 'Bài viết không có tiêu đề';
+const date = page.properties['Published Date']?.date?.start || '';
+
+// Lấy các block nội dung bên trong bài viết
+const blocksRes = await fetch(`https://api.notion.com/v1/blocks/${page.id}/children`, {
+  headers: {
+    'Authorization': `Bearer ${NOTION_KEY}`,
+    'Notion-Version': '2022-06-28',
+  }
+});
+const blocksData = await blocksRes.json();
+const blocks = blocksData.results || [];
+---
+
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 20px;
+        line-height: 1.8;
+        background-color: #f9fafb;
+        color: #111827;
+      }
+      .back-btn { display: inline-block; margin-bottom: 20px; color: #2563eb; text-decoration: none; font-weight: 500; }
+      h1 { color: #111827; margin-bottom: 8px; font-size: 2rem; }
+      .meta { color: #6b7280; font-size: 0.9rem; margin-bottom: 32px; border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; }
+      .content p { margin-bottom: 16px; font-size: 1.1rem; }
+    </style>
+  </head>
+  <body>
+    <a href="/" class="back-btn">← Quay lại trang chủ</a>
+    
+    <h1>{title}</h1>
+    <div class="meta">🗓️ Ngày đăng: {date}</div>
+
+    <div class="content">
+      {blocks.length === 0 ? (
+        <p><i>Bài viết này chưa có nội dung.</i></p>
+      ) : (
+        blocks.map((block: any) => {
+          if (block.type === 'paragraph') {
+            const text = block.paragraph.rich_text.map((t: any) => t.plain_text).join('');
+            return <p>{text}</p>;
+          }
+          return null;
+        })
+      )}
+    </div>
+  </body>
+</html>

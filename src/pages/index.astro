@@ -25,69 +25,79 @@ try {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Blog Cá Nhân Siêu Nhẹ</title>
-    <style>
-      body {
-        font-family: system-ui, -apple-system, sans-serif;
-        max-width: 800px;
-        margin: 40px auto;
-        padding: 0 20px;
-        line-height: 1.6;
-        background-color: #f9fafb;
-        color: #111827;
-      }
-      h1 { color: #2563eb; margin-bottom: 24px; text-align: center; }
-      .post-card {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-radius: 8px;
-        padding: 20px;
-        margin-bottom: 16px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-      }
-      .post-title { font-size: 1.25rem; font-weight: bold; color: #1f2937; margin-bottom: 8px; }
-      .post-title a { text-decoration: none; color: #111827; }
-      .post-title a:hover { color: #2563eb; }
-      .post-meta { font-size: 0.875rem; color: #6b7280; margin-bottom: 12px; }
-      .post-summary { color: #374151; font-size: 0.95rem; line-height: 1.5; }
-    </style>
+    <title>Blog Cá Nhân</title>
   </head>
-  <body>
-    <h1>🚀 Blog Cá Nhân (Astro + Notion CMS)</h1>
+  <body class="bg-slate-50 text-slate-800 min-h-screen font-sans antialiased">
+    <!-- Header / Thanh điều hướng -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+      <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+        <a href="/" class="text-xl font-bold text-blue-600 hover:text-blue-700 transition">
+          ✨ Tiến's Blog
+        </a>
+        <nav class="space-x-4 text-sm font-medium text-slate-600">
+          <a href="/" class="hover:text-blue-600 transition">Trang chủ</a>
+        </nav>
+      </div>
+    </header>
 
-    <div>
-      {posts.length === 0 ? (
-        <p>Không tìm thấy bài viết nào trong Notion Database.</p>
-      ) : (
-        posts.map((post: any) => {
-          // Lấy tiêu đề bài viết
-          const titleObj = post.properties.Title || post.properties.Name;
-          const title = titleObj?.title?.[0]?.plain_text || 'Bài viết không có tiêu đề';
-          
-          // Lấy tóm tắt bài viết từ thuộc tính Summary
-          const summaryProp = post.properties.Summary;
-          let summary = 'Chưa có tóm tắt';
+    <!-- Thân trang -->
+    <main class="max-w-4xl mx-auto px-4 py-10">
+      <div class="text-center mb-12">
+        <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+          Góc Chia Sẻ & Viết Lách 🚀
+        </h1>
+        <p class="text-slate-500 text-lg">Nơi lưu giữ kiến thức, trải nghiệm và những điều thú vị.</p>
+      </div>
 
-          if (summaryProp?.rich_text && summaryProp.rich_text.length > 0) {
-            summary = summaryProp.rich_text.map((t: any) => t.plain_text).join('');
-          } else if (summaryProp?.title && summaryProp.title.length > 0) {
-            summary = summaryProp.title.map((t: any) => t.plain_text).join('');
-          }
+      <div class="grid gap-6">
+        {posts.length === 0 ? (
+          <p class="text-center text-slate-500 py-10">Chưa có bài viết nào trong Notion Database.</p>
+        ) : (
+          posts.map((post: any) => {
+            const titleObj = post.properties.Title || post.properties.Name;
+            const title = titleObj?.title?.[0]?.plain_text || 'Bài viết không có tiêu đề';
+            
+            const summaryProp = post.properties.Summary || post.properties.Summay;
+            let summary = 'Chưa có tóm tắt cho bài viết này.';
 
-          const date = post.properties['Published Date']?.date?.start || '';
-          const slug = post.properties.Slug?.rich_text?.[0]?.plain_text || '';
+            if (summaryProp?.rich_text && summaryProp.rich_text.length > 0) {
+              summary = summaryProp.rich_text.map((t: any) => t.plain_text).join('');
+            } else if (summaryProp?.title && summaryProp.title.length > 0) {
+              summary = summaryProp.title.map((t: any) => t.plain_text).join('');
+            }
 
-          return (
-            <div class="post-card">
-              <div class="post-title">
-                <a href={`/${slug}`}>{title}</a>
-              </div>
-              <div class="post-meta">🗓️ Ngày đăng: {date} | 🔗 Link: /{slug}</div>
-              <p class="post-summary">{summary}</p>
-            </div>
-          );
-        })
-      )}
-    </div>
+            const date = post.properties['Published Date']?.date?.start || 'Mới cập nhật';
+            const slug = post.properties.Slug?.rich_text?.[0]?.plain_text || '';
+
+            return (
+              <article class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+                <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 mb-2">
+                  <span class="bg-blue-50 px-2.5 py-1 rounded-md">🗓️ {date}</span>
+                </div>
+                
+                <h2 class="text-xl font-bold text-slate-900 hover:text-blue-600 transition-colors mb-2">
+                  <a href={`/${slug}`}>{title}</a>
+                </h2>
+                
+                <p class="text-slate-600 text-sm leading-relaxed line-clamp-2">
+                  {summary}
+                </p>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end">
+                  <a href={`/${slug}`} class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+                    Đọc tiếp <span>→</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        )}
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white py-6 mt-16 text-center text-slate-400 text-xs">
+      © {new Date().getFullYear()} Tiến's Blog. Powered by Astro & Notion CMS.
+    </footer>
   </body>
 </html>

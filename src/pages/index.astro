@@ -1,8 +1,4 @@
 ---
-export async function getStaticPaths() {
-  return [];
-}
-
 const NOTION_KEY = import.meta.env.NOTION_KEY;
 const DATABASE_ID = import.meta.env.NOTION_DATABASE_ID;
 
@@ -50,8 +46,10 @@ try {
         box-shadow: 0 1px 3px rgba(0,0,0,0.05);
       }
       .post-title { font-size: 1.25rem; font-weight: bold; color: #1f2937; margin-bottom: 8px; }
+      .post-title a { text-decoration: none; color: #111827; }
+      .post-title a:hover { color: #2563eb; }
       .post-meta { font-size: 0.875rem; color: #6b7280; margin-bottom: 12px; }
-      .post-summary { color: #374151; font-size: 0.95rem; }
+      .post-summary { color: #374151; font-size: 0.95rem; line-height: 1.5; }
     </style>
   </head>
   <body>
@@ -62,20 +60,27 @@ try {
         <p>Không tìm thấy bài viết nào trong Notion Database.</p>
       ) : (
         posts.map((post: any) => {
+          // Lấy tiêu đề bài viết
           const titleObj = post.properties.Title || post.properties.Name;
           const title = titleObj?.title?.[0]?.plain_text || 'Bài viết không có tiêu đề';
           
-          // Lấy văn bản tóm tắt từ thuộc tính Summary
-          const summaryArr = post.properties.Summary?.rich_text || [];
-          const summary = summaryArr.map((t: any) => t.plain_text).join('') || 'Chưa có tóm tắt';
-          
+          // Lấy tóm tắt bài viết từ thuộc tính Summary
+          const summaryProp = post.properties.Summary;
+          let summary = 'Chưa có tóm tắt';
+
+          if (summaryProp?.rich_text && summaryProp.rich_text.length > 0) {
+            summary = summaryProp.rich_text.map((t: any) => t.plain_text).join('');
+          } else if (summaryProp?.title && summaryProp.title.length > 0) {
+            summary = summaryProp.title.map((t: any) => t.plain_text).join('');
+          }
+
           const date = post.properties['Published Date']?.date?.start || '';
           const slug = post.properties.Slug?.rich_text?.[0]?.plain_text || '';
 
           return (
             <div class="post-card">
               <div class="post-title">
-                <a href={`/${slug}`} style="text-decoration: none; color: inherit;">{title}</a>
+                <a href={`/${slug}`}>{title}</a>
               </div>
               <div class="post-meta">🗓️ Ngày đăng: {date} | 🔗 Link: /{slug}</div>
               <p class="post-summary">{summary}</p>

@@ -1,4 +1,8 @@
 ---
+export async function getStaticPaths() {
+  return [];
+}
+
 const NOTION_KEY = import.meta.env.NOTION_KEY;
 const DATABASE_ID = import.meta.env.NOTION_DATABASE_ID;
 
@@ -36,7 +40,7 @@ try {
         background-color: #f9fafb;
         color: #111827;
       }
-      h1 { color: #2563eb; margin-bottom: 24px; }
+      h1 { color: #2563eb; margin-bottom: 24px; text-align: center; }
       .post-card {
         background: #ffffff;
         border: 1px solid #e5e7eb;
@@ -47,7 +51,7 @@ try {
       }
       .post-title { font-size: 1.25rem; font-weight: bold; color: #1f2937; margin-bottom: 8px; }
       .post-meta { font-size: 0.875rem; color: #6b7280; margin-bottom: 12px; }
-      .post-summary { color: #374151; }
+      .post-summary { color: #374151; font-size: 0.95rem; }
     </style>
   </head>
   <body>
@@ -55,28 +59,28 @@ try {
 
     <div>
       {posts.length === 0 ? (
-        <p>Không tìm thấy bài viết nào trong Notion Database. Hãy kiểm tra lại nút Share -> Add Connections trên Notion nhé!</p>
+        <p>Không tìm thấy bài viết nào trong Notion Database.</p>
       ) : (
         posts.map((post: any) => {
-          // Lấy tiêu đề từ cột Title/Name gốc
           const titleObj = post.properties.Title || post.properties.Name;
-          const title = titleObj?.title[0]?.plain_text || 'Bài viết không có tiêu đề';
+          const title = titleObj?.title?.[0]?.plain_text || 'Bài viết không có tiêu đề';
           
-          const summary = post.properties.Summary?.rich_text[0]?.plain_text || 'Chưa có tóm tắt';
-          const date = post.properties['Published Date']?.date?.start || 'Chưa chọn ngày';
-          const slug = post.properties.Slug?.rich_text[0]?.plain_text || '';
+          // Lấy văn bản tóm tắt từ thuộc tính Summary
+          const summaryArr = post.properties.Summary?.rich_text || [];
+          const summary = summaryArr.map((t: any) => t.plain_text).join('') || 'Chưa có tóm tắt';
+          
+          const date = post.properties['Published Date']?.date?.start || '';
+          const slug = post.properties.Slug?.rich_text?.[0]?.plain_text || '';
 
           return (
-  <div class="post-card">
-    <div class="post-title">
-      <a href={`/${slug}`} style="text-decoration: none; color: inherit;">
-        {title}
-      </a>
-    </div>
-    <div class="post-meta">🗓️ Ngày đăng: {date} | 🔗 Link: /{slug}</div>
-    <p class="post-summary">{summary}</p>
-  </div>
-);
+            <div class="post-card">
+              <div class="post-title">
+                <a href={`/${slug}`} style="text-decoration: none; color: inherit;">{title}</a>
+              </div>
+              <div class="post-meta">🗓️ Ngày đăng: {date} | 🔗 Link: /{slug}</div>
+              <p class="post-summary">{summary}</p>
+            </div>
+          );
         })
       )}
     </div>

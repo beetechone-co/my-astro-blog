@@ -25,193 +25,407 @@ try {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Blog Cá Nhân - Tiến's Blog</title>
+    <title>Cathay Life - Bảo vệ hôm nay, An tâm ngày mai</title>
     <style>
-      /* Reset & Base styles */
+      /* --- RESET & BASIC STYLES --- */
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         background-color: #f8fafc;
         color: #1e293b;
-        line-height: 1.6;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
+        line-height: 1.5;
       }
+      a { text-decoration: none; color: inherit; }
+      .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-      /* Header */
+      /* --- HEADER --- */
       header {
         background: #ffffff;
         border-bottom: 1px solid #e2e8f0;
         position: sticky;
         top: 0;
-        z-index: 10;
-        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        z-index: 50;
       }
-      .header-container {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 16px 20px;
+      .header-wrapper {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        height: 72px;
       }
       .logo {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: #2563eb;
-        text-decoration: none;
-      }
-
-      /* Main Content */
-      main {
-        max-width: 800px;
-        width: 100%;
-        margin: 0 auto;
-        padding: 40px 20px;
-        flex: 1;
-      }
-      .hero {
-        text-align: center;
-        margin-bottom: 40px;
-      }
-      .hero h1 {
-        font-size: 2.25rem;
-        font-weight: 800;
-        color: #0f172a;
-        margin-bottom: 8px;
-      }
-      .hero p {
-        color: #64748b;
-        font-size: 1.125rem;
-      }
-
-      /* Post List & Cards */
-      .posts-grid {
         display: flex;
-        flex-direction: column;
-        gap: 20px;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.4rem;
+        color: #0d1727;
       }
-      .post-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 16px;
-        padding: 24px;
-        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-        transition: all 0.2s ease;
-      }
-      .post-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        border-color: #cbd5e1;
-      }
-      .post-date {
-        display: inline-block;
-        background: #eff6ff;
-        color: #2563eb;
-        font-size: 0.75rem;
-        font-weight: 600;
-        padding: 4px 10px;
-        border-radius: 6px;
-        margin-bottom: 12px;
-      }
-      .post-title {
-        font-size: 1.35rem;
+      .logo-icon { width: 36px; height: 36px; background: #009943; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; }
+      nav { display: flex; gap: 24px; font-weight: 600; font-size: 0.95rem; color: #475569; }
+      nav a.active { color: #009943; border-bottom: 2px solid #009943; padding-bottom: 4px; }
+      nav a:hover { color: #009943; }
+      .btn-phone {
+        background: #009943;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 30px;
         font-weight: 700;
-        margin-bottom: 8px;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.2s;
       }
-      .post-title a {
+      .btn-phone:hover { background: #007a35; }
+
+      /* --- HERO SECTION --- */
+      .hero {
+        padding: 60px 0;
+        background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .hero-title {
+        font-size: 2.8rem;
+        font-weight: 900;
         color: #0f172a;
-        text-decoration: none;
-        transition: color 0.15s ease;
-      }
-      .post-title a:hover {
-        color: #2563eb;
-      }
-      .post-summary {
-        color: #475569;
-        font-size: 0.95rem;
+        line-height: 1.2;
         margin-bottom: 16px;
       }
-      .read-more {
-        display: flex;
-        justify-content: flex-end;
-        border-top: 1px solid #f1f5f9;
-        padding-top: 12px;
-      }
-      .read-more a {
-        font-size: 0.875rem;
-        font-weight: 600;
-        color: #2563eb;
-        text-decoration: none;
-      }
-      .read-more a:hover {
-        text-decoration: underline;
-      }
+      .hero-title span { color: #009943; }
+      .hero-subtitle { color: #475569; font-size: 1.1rem; margin-bottom: 24px; }
+      .hero-checklist { list-style: none; margin-bottom: 32px; }
+      .hero-checklist li { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 600; color: #334155; }
+      .check-icon { width: 20px; height: 20px; background: #009943; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+      .hero-btns { display: flex; gap: 16px; }
+      .btn-primary { background: #009943; color: white; padding: 14px 28px; border-radius: 30px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+      .btn-primary:hover { background: #007a35; }
+      .btn-secondary { background: #ffffff; color: #009943; border: 1.5px solid #009943; padding: 14px 28px; border-radius: 30px; font-weight: 700; }
+      .hero-img { width: 100%; border-radius: 20px; }
 
-      /* Footer */
-      footer {
+      /* --- TRUST BAR --- */
+      .trust-bar {
         background: #ffffff;
-        border-top: 1px solid #e2e8f0;
-        text-align: center;
-        padding: 24px;
-        color: #94a3b8;
-        font-size: 0.875rem;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+        margin-top: -30px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        border: 1px solid #e2e8f0;
+      }
+      .trust-item { display: flex; align-items: center; gap: 16px; }
+      .trust-icon { width: 48px; height: 48px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #009943; font-size: 24px; flex-shrink: 0; }
+      .trust-title { font-weight: 700; color: #0f172a; font-size: 1rem; }
+      .trust-desc { font-size: 0.85rem; color: #64748b; }
+
+      /* --- PRODUCTS / BLOG SECTION --- */
+      .products-section { padding: 80px 0; text-align: center; }
+      .section-badge { text-transform: uppercase; color: #009943; font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; }
+      .section-heading { font-size: 2rem; font-weight: 800; color: #0f172a; margin-top: 6px; margin-bottom: 12px; }
+      .section-line { width: 50px; height: 4px; background: #009943; margin: 0 auto 40px auto; border-radius: 2px; }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        text-align: left;
+      }
+      .product-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+        position: relative;
+      }
+      .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+      .product-img-wrapper { height: 200px; width: 100%; position: relative; overflow: hidden; background: #e2e8f0; }
+      .product-img { width: 100%; height: 100%; object-fit: cover; }
+      .product-card-badge {
+        position: absolute;
+        bottom: -20px;
+        left: 20px;
+        width: 44px;
+        height: 44px;
+        background: #ffffff;
+        border: 1.5px solid #009943;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #009943;
+        font-size: 20px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      }
+      .product-body { padding: 32px 20px 20px 20px; }
+      .product-title { font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+      .product-desc { font-size: 0.9rem; color: #64748b; margin-bottom: 16px; line-height: 1.5; }
+      .product-link { font-size: 0.85rem; font-weight: 700; color: #009943; display: inline-flex; align-items: center; gap: 4px; }
+
+      .btn-all { margin-top: 40px; background: #009943; color: white; padding: 12px 32px; border-radius: 30px; font-weight: 700; border: none; cursor: pointer; }
+
+      /* --- WHY CHOOSE US --- */
+      .why-us { background: #ffffff; padding: 60px 0; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; text-align: center; }
+      .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+      .why-icon { width: 56px; height: 56px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #009943; font-size: 28px; margin: 0 auto 16px auto; }
+      .why-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+      .why-desc { font-size: 0.85rem; color: #64748b; }
+
+      /* --- CONTACT BANNER --- */
+      .contact-section { padding: 80px 0; }
+      .contact-card {
+        background: #ffffff;
+        border-radius: 20px;
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      }
+      .contact-left {
+        background: linear-gradient(135deg, #009943 0%, #007a35 100%);
+        color: white;
+        padding: 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .contact-left h2 { font-size: 2rem; font-weight: 800; line-height: 1.3; margin-bottom: 12px; }
+      .contact-left p { color: #dcfce7; margin-bottom: 24px; }
+      .btn-yellow {
+        background: #facc15;
+        color: #0f172a;
+        padding: 14px 28px;
+        border-radius: 30px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+      }
+      .contact-right { padding: 48px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+      .contact-right h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+      .info-item { display: flex; align-items: center; gap: 12px; font-size: 0.95rem; color: #334155; }
+
+      /* --- FOOTER --- */
+      footer { background: #ffffff; border-top: 1px solid #e2e8f0; padding: 40px 0 20px 0; font-size: 0.85rem; color: #64748b; }
+      .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+      .copyright { text-align: center; border-top: 1px solid #f1f5f9; padding-top: 20px; font-size: 0.8rem; }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero-grid, .trust-bar, .products-grid, .why-grid, .contact-card, .footer-grid { grid-template-columns: 1fr; }
+        .hero-title { font-size: 2rem; }
       }
     </style>
   </head>
   <body>
+
+    <!-- HEADER -->
     <header>
-      <div class="header-container">
-        <a href="/" class="logo">✨ Tiến's Blog</a>
+      <div class="container header-wrapper">
+        <a href="/" class="logo">
+          <div class="logo-icon">🌳</div>
+          Cathay Life
+        </a>
+        <nav>
+          <a href="/" class="active">Trang chủ</a>
+          <a href="#">Sản phẩm</a>
+          <a href="#">Quyền lợi</a>
+          <a href="#">Dịch vụ</a>
+          <a href="#">Tin tức</a>
+          <a href="#">Liên hệ</a>
+        </nav>
+        <a href="tel:0938368023" class="btn-phone">
+          📞 0938368023
+        </a>
       </div>
     </header>
 
-    <main>
-      <div class="hero">
-        <h1>Góc Chia Sẻ & Viết Lách 🚀</h1>
-        <p>Nơi lưu giữ kiến thức, trải nghiệm và những điều thú vị.</p>
-      </div>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">
+              Bảo vệ hôm nay<br />
+              <span>An tâm ngày mai</span>
+            </h1>
+            <p class="hero-subtitle">Giải pháp bảo hiểm phi nhân thọ toàn diện từ Cathay Life</p>
+            <ul class="hero-checklist">
+              <li><span class="check-icon">✓</span> Quyền lợi toàn diện</li>
+              <li><span class="check-icon">✓</span> Dịch vụ nhanh chóng</li>
+              <li><span class="check-icon">✓</span> Bồi thường minh bạch</li>
+              <li><span class="check-icon">✓</span> Đồng hành tận tâm</li>
+            </ul>
+            <div class="hero-btns">
+              <a href="#products" class="btn-primary">Khám phá ngay →</a>
+              <a href="#contact" class="btn-secondary">🎧 Tư vấn miễn phí</a>
+            </div>
+          </div>
+          <div>
+            <!-- Ảnh minh họa Hero -->
+            <img 
+              src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" 
+              alt="Cathay Life Banner" 
+              class="hero-img"
+            />
+          </div>
+        </div>
 
-      <div class="posts-grid">
+        <!-- TRUST BAR -->
+        <div class="trust-bar">
+          <div class="trust-item">
+            <div class="trust-icon">🛡️</div>
+            <div>
+              <div class="trust-title">Thương hiệu uy tín</div>
+              <div class="trust-desc">Tập đoàn tài chính hàng đầu Châu Á</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">🎧</div>
+            <div>
+              <div class="trust-title">Dịch vụ chuyên nghiệp</div>
+              <div class="trust-desc">Hỗ trợ nhanh chóng 24/7 tận tâm</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">🌐</div>
+            <div>
+              <div class="trust-title">Mạng lưới rộng khắp</div>
+              <div class="trust-desc">Hệ thống phục vụ trên toàn quốc</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SẢN PHẨM / BÀI VIẾT TỪ NOTION -->
+    <section class="products-section container" id="products">
+      <div class="section-badge">SẢN PHẨM</div>
+      <h2 class="section-heading">Sản phẩm bảo hiểm phi nhân thọ</h2>
+      <div class="section-line"></div>
+
+      <div class="products-grid">
         {posts.length === 0 ? (
-          <p style="text-align: center; color: #64748b;">Chưa có bài viết nào trong Notion Database.</p>
+          <p style="grid-column: 1/-1; text-align: center; color: #64748b;">Đang tải dữ liệu từ Notion...</p>
         ) : (
           posts.map((post: any) => {
             const titleObj = post.properties.Title || post.properties.Name;
-            const title = titleObj?.title?.[0]?.plain_text || 'Bài viết không có tiêu đề';
+            const title = titleObj?.title?.[0]?.plain_text || 'Sản phẩm mới';
             
             const summaryProp = post.properties.Summary || post.properties.Summay;
-            let summary = 'Chưa có tóm tắt cho bài viết này.';
+            let summary = 'Bảo vệ bạn và gia đình trước những rủi ro trong cuộc sống.';
 
             if (summaryProp?.rich_text && summaryProp.rich_text.length > 0) {
               summary = summaryProp.rich_text.map((t: any) => t.plain_text).join('');
-            } else if (summaryProp?.title && summaryProp.title.length > 0) {
-              summary = summaryProp.title.map((t: any) => t.plain_text).join('');
             }
 
-            const date = post.properties['Published Date']?.date?.start || 'Mới cập nhật';
             const slug = post.properties.Slug?.rich_text?.[0]?.plain_text || '';
 
             return (
-              <article class="post-card">
-                <span class="post-date">🗓️ {date}</span>
-                <h2 class="post-title">
-                  <a href={`/${slug}`}>{title}</a>
-                </h2>
-                <p class="post-summary">{summary}</p>
-                <div class="read-more">
-                  <a href={`/${slug}`}>Đọc tiếp →</a>
+              <article class="product-card">
+                <div class="product-img-wrapper">
+                  <img 
+                    src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=500&q=80" 
+                    alt={title} 
+                    class="product-img"
+                  />
+                  <div class="product-card-badge">🛵</div>
+                </div>
+                <div class="product-body">
+                  <h3 class="product-title">{title}</h3>
+                  <p class="product-desc">{summary}</p>
+                  <a href={`/${slug}`} class="product-link">Tìm hiểu thêm →</a>
                 </div>
               </article>
             );
           })
         )}
       </div>
-    </main>
 
+      <button class="btn-all">Xem tất cả sản phẩm →</button>
+    </section>
+
+    <!-- VÌ SAO CHỌN CATHAY LIFE -->
+    <section class="why-us">
+      <div class="container">
+        <div class="section-badge">VÌ SAO CHỌN CATHAY LIFE?</div>
+        <div class="why-grid">
+          <div>
+            <div class="why-icon">🛡️</div>
+            <div class="why-title">Quyền lợi toàn diện</div>
+            <div class="why-desc">Sản phẩm đa dạng, bảo vệ toàn diện cho bạn và gia đình</div>
+          </div>
+          <div>
+            <div class="why-icon">⏰</div>
+            <div class="why-title">Dịch vụ nhanh chóng</div>
+            <div class="why-desc">Quy trình đơn giản, xử lý bồi thường minh bạch</div>
+          </div>
+          <div>
+            <div class="why-icon">👨‍💼</div>
+            <div class="why-title">Tư vấn tận tâm</div>
+            <div class="why-desc">Đội ngũ tư vấn chuyên nghiệp, hỗ trợ 24/7</div>
+          </div>
+          <div>
+            <div class="why-icon">💳</div>
+            <div class="why-title">Chi phí hợp lý</div>
+            <div class="why-desc">Phí bảo hiểm cạnh tranh, quyền lợi tối ưu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT BANNER -->
+    <section class="contact-section container" id="contact">
+      <div class="contact-card">
+        <div class="contact-left">
+          <h2>Bạn cần tư vấn?<br />Chúng tôi luôn sẵn sàng!</h2>
+          <p>Liên hệ ngay để được tư vấn giải pháp bảo hiểm phù hợp nhất với nhu cầu của bạn.</p>
+          <a href="tel:0938368023" class="btn-yellow">📞 0938368023</a>
+        </div>
+        <div class="contact-right">
+          <h3>Thông tin liên hệ</h3>
+          <div class="info-item">👤 <strong>Mr Nguyễn</strong></div>
+          <div class="info-item">📞 <strong>0938368023</strong></div>
+          <div class="info-item">✉️ phuocnguyen.vn86@gmail.com</div>
+          <div class="info-item">📍 Địa chỉ: abc - (sẽ thêm sau)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
     <footer>
-      © {new Date().getFullYear()} Tiến's Blog. Powered by Astro & Notion CMS.
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="logo" style="margin-bottom: 12px;">
+              <div class="logo-icon">🌳</div> Cathay Life
+            </div>
+            <p>Bảo vệ hôm nay – An tâm ngày mai</p>
+          </div>
+          <div>
+            <strong style="color: #0f172a; display: block; margin-bottom: 12px;">Liên kết nhanh</strong>
+            <p><a href="#">Trang chủ</a></p>
+            <p><a href="#">Sản phẩm</a></p>
+            <p><a href="#">Quyền lợi</a></p>
+          </div>
+          <div>
+            <strong style="color: #0f172a; display: block; margin-bottom: 12px;">Kết nối</strong>
+            <p>🌐 Facebook</p>
+          </div>
+        </div>
+        <div class="copyright">
+          © 2026 Cathay Life. All rights reserved. Powered by Astro & Notion CMS.
+        </div>
+      </div>
     </footer>
+
   </body>
 </html>
